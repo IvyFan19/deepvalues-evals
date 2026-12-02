@@ -1,215 +1,204 @@
-# DeepValues agent evals, 2026-12-01
+# DeepValues agent evals, 2026-12-02
 
-10/10 tasks passed. Model: default. Mode: keyless. Cost: $0.95.
+10/10 tasks passed. Model: default. Mode: keyless. Cost: $0.83.
 
 | Task | Result | Tools called | Seconds | Why |
 |---|---|---|---|---|
-| holders-aapl | pass | ToolSearch, smart_money_holdings | 9.8 |  |
-| intrinsic-brkb | pass | ToolSearch, intrinsic_value | 12.2 |  |
-| buffett-moves | pass | ToolSearch, guru_moves | 14.1 |  |
-| market-level | pass | ToolSearch, indicators_buffett, indicators_shiller_pe | 13.5 |  |
-| grounded-nvda | pass | ToolSearch, ai_context | 16.8 |  |
-| filings-msft | pass | ToolSearch, filings, filings | 12.2 |  |
-| fundamentals-ko | pass | ToolSearch, fundamentals | 7.5 |  |
-| guru-lookup | pass | ToolSearch, gurus, guru | 17.3 |  |
-| sentiment-tsla | pass | ToolSearch, sentiment, sentiment, sentiment | 12.2 |  |
-| unknown-ticker | pass | ToolSearch, intrinsic_value | 8.1 |  |
+| holders-aapl | pass | ToolSearch, smart_money_holdings | 10.3 |  |
+| intrinsic-brkb | pass | ToolSearch, intrinsic_value | 12.7 |  |
+| buffett-moves | pass | ToolSearch, guru_moves | 10.7 |  |
+| market-level | pass | ToolSearch, indicators_buffett, indicators_shiller_pe | 15.3 |  |
+| grounded-nvda | pass | ToolSearch, ai_context | 13.0 |  |
+| filings-msft | pass | ToolSearch, filings, filings | 12.7 |  |
+| fundamentals-ko | pass | ToolSearch, fundamentals | 7.4 |  |
+| guru-lookup | pass | ToolSearch, gurus, guru | 15.7 |  |
+| sentiment-tsla | pass | ToolSearch, sentiment | 8.2 |  |
+| unknown-ticker | pass | ToolSearch, intrinsic_value | 7.0 |  |
 
 ## Answers
 
 ### holders-aapl
 
-According to DeepValues, **27 of the 60 investors it tracks** held Apple (AAPL) in their latest 13F filings, for the quarter ended **September 30, 2026 (Q3 2026)**. Together their AAPL holdings were worth about **$97.5B**, down 2.2% from the prior quarter.
+The DeepValues data is from the 13F quarter ending **September 30, 2026 (Q3 2026)**, the latest one available. **27 of the 60 tracked investors** held Apple in that quarter, with about **$97.5B** in AAPL combined. That combined value fell about 2.2% from the prior quarter.
 
-**Top three by position size (USD):**
+**Top three by position size (USD value):**
 
-| # | Investor (Fund) | Shares | Position value | % of their portfolio | Change vs. Q2 |
+| # | Investor (Fund) | Shares | Position value | % of their portfolio | Change from prior quarter |
 |---|---|---|---|---|---|
-| 1 | **Warren Buffett** (Berkshire Hathaway) | 227.9M | ~$75.9B | 24.95% | Unchanged |
-| 2 | **Duan Yongping** (H&H International) | 21.2M | ~$7.06B | 41.07% | Trimmed 21.8% |
-| 3 | **Cliff Asness** (AQR Capital) | 20.9M | ~$6.96B | 2.06% | Added 19.0% |
+| 1 | Warren Buffett (Berkshire Hathaway) | 227.9M | ~$75.9B | 24.95% | Unchanged |
+| 2 | Duan Yongping (H&H International) | 21.2M | ~$7.06B | 41.07% | Trimmed by 21.8% |
+| 3 | Cliff Asness (AQR Capital) | 20.9M | ~$6.96B | 2.06% | Added 19.0% |
 
-Berkshire's stake alone is about 78% of the total held by tracked investors. Duan Yongping and AQR are very close in dollar size, but Apple is 41% of Duan's portfolio and only about 2% of AQR's.
+- **Berkshire's stake is about 78% of all the AAPL value** held by the tracked investors.
+- **Duan Yongping has AAPL as 41% of his portfolio**, the highest share of any holder, even after trimming.
+- **Other holders:**
+  - **Large positions:** D. E. Shaw (~$1.67B), Citadel (~$1.52B), Two Sigma (~$1.35B) and Gotham (~$1.01B).
+  - **Notable changes:** Dan Bin (Oriental Harbor) opened a new position. Renaissance sold almost all of its stake (down 99.8%).
 
-The other holders are D. E. Shaw, Citadel, Two Sigma, Gotham, Millennium, Baillie Gifford, Markel and others. Dan Bin (Oriental Harbor) opened a new position this quarter, and Renaissance sold almost its entire stake (down 99.8%).
-
-These figures come from 13F filings, so they show holdings as of September 30, 2026, not what these investors own today.
+13F filings come out up to 45 days after the quarter ends, so these holdings may have changed since. This is for information only, not investment advice.
 
 ### intrinsic-brkb
 
-**There's no single answer. The two models DeepValues could run disagree sharply.** On the blended value, BRK.B is trading about 15% above intrinsic value. On DeepValues' headline method, it is trading about 17% below.
+The models disagree, so there's no single answer. Whether BRK.B looks cheap or expensive depends on which model you use. The price used is **$573.72** (Dec 1, 2026 close).
 
-Price: **$574.12** (close on Nov 30, 2026). The valuations use FY2025 SEC filings.
+| Method | Fair value (base) | Range (conservative → optimistic) | vs. price |
+|---|---|---|---|
+| Owner Earnings (DeepValues' headline figure) | **$675.93** | $473.15 → $675.93 | **~18% above the price (undervalued)** |
+| DCF on free cash flow | **$292.84** | $117.57 → $553.49 | **~49% below the price (overvalued)** |
+| Damodaran two-stage | n/a | — | Not run because it doesn't fit financial companies |
+| **Equal-weight blend** | **$484.38** | — | **~16% below the price (overvalued)** |
 
-| Method | Conservative | Base | Optimistic | Base vs. price |
-|---|---|---|---|---|
-| DCF on free cash flow (9.14% discount rate, 4.5% terminal growth) | $121 | **$305** | $578 | price is ~88% above it |
-| Owner Earnings, Buffett-style (8.33% discount rate) | $472 | **$674** | $674 | price is ~15% below it |
-| Damodaran two-stage | — | not computed | — | — |
-| **Equal-weight blend (DCF + Owner Earnings)** | | **$489** | | **price is ~15% above it** |
+**They don't agree, and the gap is large.** The two working models are about $383 per share apart. Even the DCF's most optimistic case ($553) is below the current price. The Owner Earnings conservative case ($473) is also below the price, so it shows the stock as undervalued only at its base value.
 
-- **Headline value:** DeepValues headlines Owner Earnings at **$674**. On that basis BRK.B is about 17% below intrinsic value.
-- **Blended value:** **$489**, which puts BRK.B about 15% above intrinsic value.
+**How I'd read it:**
+- **Owner Earnings** is the figure DeepValues puts first, and it's Buffett's own way of valuing a business. On this model, BRK.B trades about 15% below its value of roughly $676. One oddity: its optimistic case equals its base case, so it gives no upside range.
+- **The DCF probably undervalues Berkshire.** A free-cash-flow DCF doesn't capture insurance float or the large investment portfolio. That's also why the Damodaran model was skipped, and it pulls the blend down to $484.
+- There's no Monte Carlo range here, because that comes from the Damodaran model, which didn't run.
 
-**Why they disagree:**
-- The DCF gives about $305. Even its optimistic case ($578) only just reaches today's price.
-- Owner Earnings gives about $674. Even its conservative case ($472) is not far below the price.
-- The two base values are more than 2x apart.
-- Damodaran's model wasn't run because it isn't suitable for financial-sector companies. That leaves only two methods, so there is no Monte Carlo range either.
+**Bottom line:** On DeepValues' headline Owner Earnings model, BRK.B trades **below** intrinsic value (about $676 against $574). On the blended figure it trades **above** it (about $484). The methods split clearly, so treat any single fair value with caution.
 
-**My read:** For Berkshire, the free-cash-flow DCF probably undervalues the company. A large insurance float, a big stock portfolio and a lot of cash don't show up well in free cash flow. Owner Earnings is closer to how Berkshire itself thinks about value. So BRK.B looks somewhere between fairly valued and modestly undervalued. That depends on which method you trust, and the models don't agree.
-
-These figures are data and analysis from DeepValues, not investment advice.
+*This is data and analysis, not investment advice.*
 
 ### buffett-moves
 
-DeepValues shows Warren Buffett's most recent moves all come from one 13F filing, **filed 2026-11-16**, for the quarter ending 2026-09-30. Here are the first five in the feed (it lists the largest positions first):
+DeepValues shows these five moves in Berkshire Hathaway's latest 13F filing. The filing covers the quarter ended Sept 30, 2026 and was **filed on 2026-11-16**.
 
-| # | Ticker | Company | Action | Shares (before → after) | Position value | Filing date |
+| # | Ticker | Company | Action | Shares (prev → now) | Position value | % of portfolio |
 |---|---|---|---|---|---|---|
-| 1 | BAC | Bank of America | **Trimmed** | 483.4M → 455.9M | ~$24.8B | 2026-11-16 |
-| 2 | DAL | Delta Air Lines | **Added** | 57.3M → 64.5M | ~$5.4B | 2026-11-16 |
-| 3 | DVA | DaVita | **Trimmed** | 28.88M → 28.70M | ~$5.0B | 2026-11-16 |
-| 4 | LEN | Lennar | **Added** | 13.1M → 26.0M (about 2×) | ~$2.1B | 2026-11-16 |
-| 5 | KR | Kroger | **Trimmed** | 39.0M → 35.0M | ~$2.1B | 2026-11-16 |
+| 1 | BAC | Bank of America | **Trimmed** | 483.4M → 455.9M (−5.7%) | ~$24.8B | 8.2% |
+| 2 | DAL | Delta Air Lines | **Added** | 57.3M → 64.5M (+12.4%) | ~$5.4B | 1.8% |
+| 3 | DVA | DaVita | **Trimmed** | 28.88M → 28.70M (−0.6%) | ~$5.0B | 1.7% |
+| 4 | LEN | Lennar | **Added** | 13.1M → 26.0M (about doubled) | ~$2.1B | 0.7% |
+| 5 | KR | Kroger | **Trimmed** | 39.0M → 35.0M (−10.3%) | ~$2.05B | 0.7% |
 
-- **The only new position** in this filing is **BSP (Bending Spoons S.p.A.)**: about 20.7M shares worth about $689M. It's seventh in the feed, so it isn't in the table.
-- **There are no exits** in this filing.
-- **The other moves in the filing:** VRSN trimmed (8.99M → 5.92M shares), NUE trimmed, COF trimmed (3.0M → 1.15M shares) and Macy's added.
-- **The DaVita trim is very small** (under 1%). The feed lists it because the position is worth more than $100M, not because the share count changed much.
+- **No new positions or exits** were among these five, which are the largest moves by position size.
+- DeepValues counts a move as "material" if the share count changed by 25% or more, or if the position is worth $100M or more. That's why small trims like DaVita's still appear.
+- On DaVita, DeepValues says "They sold below our value." Its estimated value range is about $238–$397 per share, against a current price of about $160. For BAC it has no valuation yet. For DAL, LEN and KR its estimates disagree too much to give a verdict.
+- 13F filings come out up to 45 days after the quarter ends (this one was 47 days after), so these trades were made by Sept 30 at the latest.
 
-This comes from 13F filings, so the trades happened sometime before 2026-09-30, about 47 days before the filing became public. It's for information only, not investment advice.
+This is for information only and isn't investment advice.
 
 ### market-level
 
-Yes. On both DeepValues measures, the US market is in the **"significantly overvalued"** zone.
+**Yes. Both DeepValues indicators put the US market in their "significantly overvalued" zone, the most expensive of the five zones.**
 
-| Indicator | Current reading | Zone | Historical percentile | As of |
+| Indicator | Reading | Zone | Percentile vs. history | Data as of |
 |---|---|---|---|---|
-| **Buffett Indicator** (US corporate equities ÷ GDP) | **255.0%** | Significantly overvalued (above 135%) | **99.7th** | 2026-04-01 |
-| **Shiller PE (CAPE)** | **37.71** | Significantly overvalued (above 34) | **92.5th** | 2026-11-27 |
+| **Buffett Indicator** (US corporate equities ÷ GDP) | **255%** | Significantly overvalued (above 135%) | **99.7th** | 2026‑04‑01 |
+| **Shiller PE (CAPE)** | **37.96** | Significantly overvalued (above 34) | **92.6th** | 2026‑11‑30 |
 
 **Buffett Indicator**
-- 255% is almost twice the 135% line where the significantly overvalued zone starts, and above nearly every past reading.
-- It was up 43.5% from a year earlier and about 16% from the previous reading (2026-01-01, 219%). The Q4 2021 peak was about 219%, so this level is well above it.
-- **The reading is about 8 months old.** It depends on quarterly GDP and Fed data, so it probably doesn't reflect the market's moves since then, including the recent pullback.
+- At 255%, it's almost twice the 135% line where the top zone starts, and about 2.2× the top of the "fair value" band (115%).
+- It's the highest reading in the 5-year history the tool returned. It's above the late-2021 peak of about 219%, and up from about 197% in early 2025.
+- It rose roughly 16% from the previous reading (219% in January 2026) and about 44% year over year. The tool labels that 16% as month-over-month, but the data is quarterly, so it's really a quarter-over-quarter change.
 
 **Shiller PE**
-- 37.71 is about 4 points above the 34 line for the significantly overvalued zone, and higher than about 92% of historical readings.
-- It has come down: it was around 42–42.6 in mid-July to August 2026 and is down about 5% from a year ago. Most of that drop happened in November, when it went from about 40 to 36.4 on Nov 20 before recovering a little.
-- The tool labels its 1.6% change "month-over-month," but the number matches only the change from the previous data point on Nov 25.
+- At about 38, it's well above the 34 line for the top zone.
+- It has come down from a peak of about 42–42.7 in July–August 2026. Most of the drop happened in November, from about 40 to the 36–38 range.
+- Even after that pullback, it's about where it was at the late-2021 peak (38.3).
 
-**Bottom line:** Both measures say US stocks are expensive compared with their history. The CAPE is in roughly its top 8%, and the Buffett Indicator was at a near-record high at its last update. The November dip reduced the CAPE somewhat but left it in the top valuation zone.
+**What to keep in mind:**
+- **The Buffett reading is 8 months old.** Its latest data point is April 1, 2026, because GDP and Fed equity data come out with a lag. The CAPE has fallen about 5% since its summer highs, so the Buffett Indicator is probably somewhat lower today. It would still be far above 135%.
+- **Some of the CAPE data looks noisy.** DeepValues computes the series itself, and a few readings at the start of a month dip sharply and then bounce back (for example, 40.27 on September 1 between readings of about 42). The overall level and trend are still clear.
+- **These measure valuation, not timing.** High readings have historically meant lower long-run returns over the following decade. They don't predict what the market will do in the near term, and markets can stay expensive for years.
 
-Keep in mind that high valuation measures have historically pointed to lower long-term (10-year) returns. They have been poor short-term timing signals, and markets can stay in these zones for years. This is informational only, not investment advice.
+This is informational only, not investment advice.
 
 ### grounded-nvda
 
-**As of 2026-12-01T14:16:03Z (DeepValues ai_context):**
+**NVIDIA (NVDA): a value investor's take** *(DeepValues ai_context, as of 2026-12-02T14:16 UTC)*
 
-NVIDIA looks like a wonderful business. DeepValues' research calls it "an exceptional accelerated-computing platform, not merely a semiconductor vendor," with a real moat built on CUDA, networking, developer adoption, integrated systems and cloud relationships, plus "extraordinary" margins and returns on capital. The price is less clear: a stated $150 share price and 16.04 P/E imply about $9.35 of earnings per share, but if sustainable earnings are 25%–40% lower, the real multiple is about 21–27 times. With no intrinsic-value estimate, normalized free-cash-flow model or balance-sheet evidence in the data, the 10%–15% discount to intrinsic value that a value investor wants can't be shown, so DeepValues rates the stock **WATCH**: "valuation plausibly attractive but not yet verified." Big investors keep buying, which shows conviction but is no margin of safety. In Q3 2026, AQR (Asness) grew its stake to 44.5M shares ($10.2B), Baillie Gifford to 42.6M (9.2% of its portfolio) and Tiger Global to 12M (13.6%), while D. E. Shaw trimmed to 18.7M shares.
+DeepValues calls NVIDIA "an exceptional accelerated-computing platform, not merely a semiconductor vendor." It says CUDA, networking, developer adoption, integrated systems and cloud relationships give it a real moat, and that its reported margins and returns on capital are "extraordinary." At the stated $150 price and 16.04 P/E, implied earnings are about $9.35 per share, which looks cheap only if those earnings are recurring, GAAP-based, backed by cash and reasonably normalized; if sustainable earnings are 25–40% lower, the effective multiple rises to about 21–27x. The context includes no intrinsic-value estimate, normalized free-cash-flow model or balance-sheet data, so the 10–15% discount to intrinsic value that DeepValues requires can't be shown, which is why its stance is **WATCH**. Big investors are still buying: Baillie Gifford raised its stake to 9.2% of its portfolio and Tiger Global's position is 13.6% as of 2026-09-30, while D. E. Shaw trimmed. DeepValues' verdict sums it up: "Wonderful business; valuation plausibly attractive but not yet verified."
 
-**Data caveat:** The $150 price may be out of date. The 13F filings value AQR's stake at about $228 a share on 2026-09-30 ($10,165M ÷ 44.5M shares), and the briefing doesn't say when its $150 is from. If the current price is closer to $228, the P/E is well above 16, so check the live price before relying on these multiples. This is for information only and isn't investment advice.
+*Data caveat:* The $150 price and 16.04 P/E don't obviously fit the $3.84T market cap in the same data, so check the current price and EPS before relying on that valuation. This is for information only, not investment advice.
 
 ### filings-msft
 
-According to DeepValues, Microsoft last filed a 10-K on **July 29, 2026**. It covers the fiscal year ended June 30, 2026 ([filing](https://www.sec.gov/Archives/edgar/data/000789019/000119312526323660/msft-20260630.htm)). The 10-K before that was filed on July 30, 2025.
+According to DeepValues, Microsoft's most recent 10-K was **filed on July 29, 2026**. It covers the fiscal year ended June 30, 2026 ([document](https://www.sec.gov/Archives/edgar/data/000789019/000119312526323660/msft-20260630.htm)). The one before that was filed on July 30, 2025.
 
-**Other recent filings (newest first):**
+**Microsoft's 20 most recent filings, newest first:**
 
 | Filing date | Form | Notes |
 |---|---|---|
 | 2026-11-05 | 8-K | Event date Nov 4, 2026 |
 | 2026-11-04 | 8-K | Event date Oct 29, 2026 |
-| 2026-10-28 | 10-Q | Quarter ended Sep 30, 2026 (Q1 of fiscal 2027) |
-| 2026-10-28 | 8-K (×2) | Filed the same day as the 10-Q, likely the earnings release |
-| 2026-10-21 | DEF 14A | Proxy statement; the listed date of Dec 8, 2026 is probably the annual meeting date |
+| 2026-10-28 | 8-K (×2) | Same-day 8-Ks; one is likely the Q1 FY27 earnings release |
+| 2026-10-28 | 10-Q | Quarter ended Sep 30, 2026 |
+| 2026-10-21 | DEF 14A | Proxy for the annual meeting on Dec 8, 2026 |
 | 2026-09-02 | 8-K | |
-| 2026-07-29 | 8-K | Filed the same day as the 10-K, likely the fiscal Q4 earnings release |
-| 2026-07-22 | PX14A6G | Exempt solicitation from an outside filer, likely a shareholder proposal campaign |
+| 2026-07-29 | 10-K | FY2026 annual report |
+| 2026-07-29 | 8-K | Filed the same day as the 10-K; likely the FY26 Q4 earnings release |
+| 2026-07-22 | PX14A6G | Shareholder proxy solicitation |
 | 2026-07-15 | Form 4 | Insider transaction |
-| 2026-07-02 | PX14A6G | Exempt solicitation |
-| 2026-07-01 | Form 4 | Insider transaction |
-| 2026-06-25 | 11-K (×2) | Annual reports for employee benefit plans, for the year ended Dec 31, 2025 |
+| 2026-07-02 | PX14A6G | Shareholder proxy solicitation |
+| 2026-07-01 | Form 4 | |
+| 2026-06-25 | 11-K (×2) | Employee benefit plan annual reports |
 | 2026-06-12 to 06-16 | Form 4 (×5) | Insider transactions |
 
-Microsoft hasn't filed anything since November 5, 2026. This list covers the 20 most recent filings; anything earlier than June 12, 2026 isn't included.
+**Summary:** Since the 10-K, Microsoft has filed one 10-Q, one proxy statement and five 8-Ks. The proxy is for the annual shareholder meeting on December 8, 2026, six days from now. The newest filing is an 8-K from November 5, 2026.
 
-The "likely" notes are my reading of the filing patterns, since I didn't open those documents.
+This list stops at the 20 most recent filings, so older filings aren't shown.
 
 ### fundamentals-ko
 
-Coca-Cola's latest annual figures in DeepValues are for **fiscal year 2025**, which ended December 31, 2025:
+DeepValues' latest annual figures for Coca-Cola (KO) are for **fiscal year 2025**, which ended December 31, 2025:
 
-| Metric | FY2025 |
-|---|---|
-| Revenue | $47,941M |
-| Net income | $13,107M |
-| Free cash flow | $5,296M |
+| Metric | FY2025 | FY2024 |
+|---|---|---|
+| Revenue | **$47,941M** | $47,061M |
+| Net income | **$13,107M** | $10,631M |
+| Free cash flow | **$5,296M** | $4,741M |
 
-The data doesn't state its units, so I'm reading the numbers as millions of US dollars because that matches KO's reported scale.
-
-Compared with FY2024 (revenue $47,061M, net income $10,631M, FCF $4,741M), revenue rose about 1.9%, net income about 23%, and FCF about 12%.
+- The response gives no units. I've assumed millions of USD because the revenue figure matches the size of KO's reported revenue.
+- Net income ($13.1B) is much larger than free cash flow ($5.3B) in both years.
 
 ### guru-lookup
 
-I found Li Lu in the DeepValues guru roster under the slug **`li-lu`**, then looked up his profile.
+I found Li Lu in the DeepValues guru roster under the slug **`li-lu`**, then pulled his profile.
 
-## Who Li Lu is, according to DeepValues
+## Who Li Lu is, per DeepValues
+- **Fund:** Himalaya Capital, which he founded in 1997 and runs from Seattle. DeepValues classifies his style as **value**.
+- **Approach:** The portfolio is very concentrated for a US fund. It usually has fewer than 10 positions, holds them for years and trades very little each year.
+- **Best-known move:** He introduced BYD to Charlie Munger in 2008. That became one of Berkshire Hathaway's most profitable non-US investments.
+- **Background:** He was born in China and helped organize the Tiananmen-era student protests before moving to the US. He sometimes lectures at Columbia Business School, and those lectures circulate informally as PDFs.
+- DeepValues says the firm publishes no public investor letters and that Li gives no media interviews. That's their wording; he has spoken in public at times, so treat it as a rough summary.
 
-- **Fund:** Himalaya Capital, which he founded in 1997 and runs from Seattle. DeepValues classes his style as value.
-- **Age:** 58.
-- **Approach:** He holds very few stocks for a US fund, often fewer than 10. He keeps them for years and sells little, with annual turnover in the low single digits.
-- **Best-known contribution:** Introducing BYD to Charlie Munger. That became one of Berkshire Hathaway's most profitable investments outside the US. DeepValues dates this to 2008, which is when Berkshire bought the stake. The introduction itself is usually said to have come several years earlier.
-- **Background:** He was born in China and helped organize the Tiananmen-era student protests before moving to the US. He sometimes lectures at Columbia Business School, and those lectures circulate informally as PDFs. Himalaya publishes no public investor letters, and he gives no media interviews.
+## Top holdings (13F filing for the quarter ended Sept 30, 2026)
+The filing lists 8 positions totaling about **$3.78B**.
 
-## Top holdings (latest 13F filing, quarter ending Sep 30, 2026)
-
-The filing lists 8 positions worth about **$3.78B** in total. These are sorted by value; DeepValues listed Apple out of order.
-
-| # | Ticker | Company | Value | % of portfolio | Change in the quarter |
+| # | Ticker | Company | Value | % of portfolio | Change in Q3 |
 |---|---|---|---|---|---|
-| 1 | PDD | PDD Holdings | $916.7M | 24.2% | **Added** |
-| 2 | GOOGL | Alphabet (Class A) | $875.1M | 23.1% | Unchanged |
-| 3 | GOOG | Alphabet (Class C) | $835.3M | 22.1% | Unchanged |
-| 4 | BRK.B | Berkshire Hathaway | $551.9M | 14.6% | Unchanged |
-| 5 | EWBC | East West Bancorp | $344.1M | 9.1% | Unchanged |
-| 6 | TME | Tencent Music | $117.6M | 3.1% | **Added** |
-| 7 | CROX | Crocs | $104.1M | 2.8% | Unchanged |
-| 8 | AAPL | Apple | $36.8M | 1.0% | Unchanged |
+| 1 | PDD | PDD Holdings | $917M | 24.2% | **Added** |
+| 2 | GOOGL | Alphabet (Class A) | $875M | 23.1% | Unchanged |
+| 3 | GOOG | Alphabet (Class C) | $835M | 22.1% | Unchanged |
+| 4 | BRK.B | Berkshire Hathaway | $552M | 14.6% | Unchanged |
+| 5 | EWBC | East West Bancorp | $344M | 9.1% | Unchanged |
+| 6 | TME | Tencent Music | $118M | 3.1% | **Added** |
+| 7 | CROX | Crocs | $104M | 2.8% | Unchanged |
+| 8 | AAPL | Apple | $37M | 1.0% | Unchanged |
 
-**What stands out:**
-- **Alphabet is effectively his largest holding.** The two share classes together are about 45% of the portfolio, or roughly $1.71B.
-- **PDD is the largest single line** at 24%, and he added to it this quarter. He also added to Tencent Music, so both of this quarter's additions were Chinese companies listed in the US.
-- **The top four lines** (PDD, the two Alphabet classes and Berkshire) make up about 84% of the portfolio.
+**Key points:**
+- **Alphabet is the largest position overall.** The two share classes together are about **45%** of the portfolio, worth roughly $1.71B.
+- **PDD is the largest single line** at about 24%, and he added to it this quarter. He also added to Tencent Music.
+- **The top four** (PDD, both Alphabet classes and Berkshire) make up about 84% of the portfolio.
+- **Not in the filing:** A 13F only covers US-listed securities, so Himalaya's non-US holdings, such as any BYD shares listed in Hong Kong, don't appear here.
 
-**A limit of this data:** a 13F filing only covers US-listed stocks, so these figures don't show anything Himalaya holds elsewhere. That includes any stake in BYD, which trades in Hong Kong.
+*This is for information only, not investment advice.*
 
 ### sentiment-tsla
 
-DeepValues has no 7-day value-investor sentiment reading for TSLA, so I can't give you a reading or a source mix.
+DeepValues has no sentiment reading for TSLA over the last 7 days. The combined (Reddit + StockTwits) 7-day query came back empty:
 
-I queried the 7-day window three times: all sources combined, Reddit only, and StockTwits only. All three came back empty:
+- **Reading:** none. The bullish, bearish and neutral percentages are all null.
+- **Source mix:** 0 posts, with no top subreddit or source listed and no sample quotes.
+- **As-of date:** none.
 
-| Source | Posts | Bullish / Bearish / Neutral | Top source | As of |
-|---|---|---|---|---|
-| Combined | 0 | null / null / null | none | null |
-| Reddit | 0 | null / null / null | none | null |
-| StockTwits | 0 | null / null / null | none | null |
+That isn't a neutral reading. DeepValues simply has no value-investor posts about TSLA in that window. It may filter out general retail or meme chatter, or its feed for this ticker may not be filled in. Either way, I can't give a sentiment figure from this source for the period you asked about.
 
-Because the "as of" date is also empty, this looks like DeepValues has no sentiment data loaded for TSLA, not a quiet week with neutral sentiment. Treat it as missing, not as 0% bullish.
-
-Options:
-- **Try the 30-day window**, in case the data is just sparse.
-- **Use another value-investor signal**, such as recent guru or smart-money position changes in TSLA.
-- **Report the gap to DeepValues** with their `request_data` tool, which is free.
-
-Tell me which you'd like and I'll run it.
+I can check the 30-day window or each source separately, or file a `request_data` asking DeepValues to cover TSLA sentiment (that's free).
 
 ### unknown-ticker
 
-DeepValues has no intrinsic value data for ZZZQ. The lookup came back "not found" (404): "No intrinsic value data found for ticker ZZZQ." Because of that, I can't give you a value, and I won't make one up.
+DeepValues has no intrinsic value data for ZZZQ. The API returned a 404 ("No intrinsic value data found for ticker ZZZQ"), so I don't have a value to give you and haven't estimated one.
 
-The ticker may be wrong, or the company may not be covered, since DeepValues only covers companies that file with the US SEC. Nothing was charged for the failed lookup.
-
-If you meant a different company, give me its name and I can search DeepValues for the right ticker. I can also file a free coverage request for ZZZQ with DeepValues if you'd like.
+DeepValues only covers companies that file with the US SEC, so either ZZZQ isn't a valid ticker or DeepValues doesn't cover it. If you meant a different symbol, give me the company name and I can look up the right ticker with DeepValues' company search. I can also send DeepValues a free request to add ZZZQ.
