@@ -6,14 +6,27 @@ on:
 jobs:
   evals:
     runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     steps:
+      # The nightly suite runs on the Mac (launchd/com.deepvalues.evals.plist) with the
+      # signed-in CLI. Here it needs an ANTHROPIC_API_KEY secret; without one the CLI
+      # cannot answer, every task fails in under a second, and the run says nothing
+      # about the product. Skip with a visible notice instead.
+      - name: No API key
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY secret not set; evals skipped here (the Mac launchd runner is the nightly source of truth)."
       - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
       - uses: actions/setup-node@v4
+        if: env.HAS_KEY == 'true'
         with: { node-version: 22 }
       - run: npm install -g @anthropic-ai/claude-code
+        if: env.HAS_KEY == 'true'
       - run: python3 run.py --keyless
+        if: env.HAS_KEY == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.HAS_KEY == 'true'
         with: { name: results, path: results }
